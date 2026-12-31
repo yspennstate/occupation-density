@@ -1,0 +1,15 @@
+exit 0
+--- stdout
+boundary configurations 52488
+perturbation checks 157464
+negative zero positive 52488 52488 52488
+raw inversions 1944
+positive error necessary 4644
+lambda 1 density 3/128
+lambda 1/2 density 3/256
+lambda 1/16 density 3/2048
+rectangle pairs 198
+corner comparisons 3168
+all exact checks passed
+
+--- stderr

@@ -1,0 +1,739 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,graphicx}
+\usepackage[hidelinks,pdflinkmargin=0pt]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[Occupation density of vertical segments]{A uniform bound for the occupation density of vertical
+segments from monotone pairs}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Let a finite measure on pairs of points in the plane have bounded
+first density and satisfy two-point monotonicity. At each dyadic width
+$H$, suppose the displacement from source to target is at most
+$H$ vertically and at most $2$ horizontally. Move the
+target horizontally by a distance comparable to $H^2$, with
+conditional horizontal density at most $C/H^2$, and vertically
+by at most $C\rho_H H$. From the resulting point draw the vertical
+segment to the height of the source. We prove that the sum of the
+length measures of these segments, weighted by $H$, has density
+bounded by a constant times $1+\sum_H\rho_H$, provided
+$0\le\rho_H\le3$. In particular the bound is uniform for
+$\rho_H=(\delta/H)^{1/4}+H$ and $\delta\le H\le2$.
+The proof orders two adjusted horizontal coordinates after
+grouping the sources according to their relative height above
+or below a point of the segment. Examples show the dependence on
+the sum of the errors and the role of the lower horizontal
+displacement bound.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A family of line segments gives a measure by integrating length
+along each segment and then integrating over the family.
+In optimal transport this construction gives the transport
+density when the segments join the paired points and the cost
+is Euclidean distance. See, for example,
+Dweik~\cite[(1.3)]{Dweik}.
+
+We consider a different family of segments in the plane.
+A source $x$ and a target $y$ determine a width $H$.
+A random point $Y$ near $y$ determines the vertical segment
+from $Y$ to $(Y_1,x_2)$. The horizontal displacement from $y$
+has order $H^2$, and the length of the segment has order at
+most $H$. We weight its length measure by $H$.
+
+The geometric assumption on the original pairs is
+\begin{equation}\label{eq:mono}
+ (x-x')\cdot(y-y')\ge0.
+\end{equation}
+This is ordinary two-point monotonicity. For the quadratic cost
+it follows by exchanging two targets in the optimality
+inequalities. For the general relation between optimality and
+cost-cyclical monotonicity see Ambrosio and
+Gigli~\cite[Theorem 1.13 in the linked manuscript, Theorem 2.13 in the published chapter]{AG}. The distinction between
+two-point and cyclic monotonicity is discussed by
+De Pascale, Kausamo and
+Wyczesany~\cite[Section 2.1]{DKW}.
+
+Leccese~\cite[(4.4) and Lemma 4.1]{Leccese} uses
+\eqref{eq:mono} for a minimizing selector to control the
+density of tangential interpolation on slices. His
+Lemma~4.4 compares different radii using a common competing
+point, and Appendix~A.1 estimates the density along oblique
+segments. Remark~6.8 describes a loss in the comparison of
+two smoothing scales in the planar argument.
+
+For the vertical segments considered here, the estimate at a
+single width follows from the horizontal density bound and a
+rectangle enclosing the possible sources. Summing this
+estimate directly costs the number of widths. The question is
+how much of that sum can occur at one point.
+
+At a point $z$ of a segment, the source and the original target
+usually have heights on opposite sides of $z_2$. The distance
+of the target from that height enters the monotonicity
+inequality with a useful sign. We retain this distance in the
+horizontal coordinates being ordered. Unlike the earlier comparison of radii using a common competing
+point, the ordering estimate \eqref{eq:order} compares adjusted
+coordinates across widths using only two-point monotonicity and
+the displacement bounds. It requires a fixed separation between
+widths. The vertical perturbations enter through their sum.
+
+\subsection{The family of segments}
+
+\begin{definition}\label{definition:family}
+\phantomsection\label{def:family}
+Let $(\Omega,\mathcal F,\mu)$ be a finite measure space, and let
+$x,y:\Omega\longrightarrow\mathbb R^2$ be measurable.
+\phantomsection\label{def:coordinates}Write $x_i,y_i$ for their coordinates and $\mathcal L^k$
+for Lebesgue measure in dimension $k$.
+\phantomsection\label{def:marginal}Assume
+\[
+ x_\#\mu\le C_0\mathcal L^2
+\]
+\phantomsection\label{def:fullset}and suppose there is a measurable set $F$ of full measure on
+which every two samples satisfy \eqref{eq:mono}.
+Here $x_\#\mu$ denotes the image measure under $x$.
+\end{definition}
+
+\begin{definition}\label{definition:widths}
+\phantomsection\label{def:widths}
+Fix $0<\delta\le1/4$ and let
+\[
+ \mathcal H=\{2^j:j\in\mathbb Z,\ \delta\le2^j\le2\}.
+\]
+\phantomsection\label{def:classes}Take disjoint measurable classes $\Omega_H$, $H\in\mathcal H$,
+on which
+\begin{equation}\label{eq:displacement}
+ |x_2-y_2|\le H,\qquad |x_1-y_1|\le2.
+\end{equation}
+\phantomsection\label{def:errors}Take numbers $0\le\rho_H\le3$ and write
+\[
+ P=\sum_{H\in\mathcal H}\rho_H.
+\]
+Samples outside the contributing classes carry zero weight.
+\end{definition}
+
+\begin{definition}\label{definition:kernel}
+\phantomsection\label{def:kernel}
+Let $0<c\le C$. Given the complete sample $\omega\in\Omega_H$,
+\phantomsection\label{def:randompoint}let $Y=(Y_1,Y_2)$ have a measurable probability kernel
+$Q_\omega$ on $\mathbb R^2$. \phantomsection\label{def:expectation}Write $\mathbb E_\omega$ for
+expectation under this kernel. Its first coordinate satisfies
+\begin{equation}\label{eq:marginal}
+ Q_\omega(Y_1\in D)\le \frac C{H^2}\mathcal L^1(D)
+\end{equation}
+for every Borel set $D\subseteq\mathbb R$.
+The following bounds hold $Q_\omega$-almost surely,
+for $\mu$-almost every sample:
+\begin{align}
+ cH^2&\le |Y_1-y_1|\le CH^2,\label{eq:horizontal}\\
+ |Y_2-y_2|&\le C\rho_HH.\label{eq:vertical}
+\end{align}
+The two coordinates of $Y$ may be dependent.
+\end{definition}
+
+\begin{definition}\label{definition:occupation}
+\phantomsection\label{def:occupation}
+Write $[s,t]_*=[\min(s,t),\max(s,t)]$.
+\phantomsection\label{def:measure}Define the occupation measure $\nu$ on Borel sets
+$D\subseteq\mathbb R^2$ by
+\begin{equation}\label{eq:occupation}
+\begin{split}
+ \nu(D)=\sum_{H\in\mathcal H}\int_{\Omega_H}
+ H\mathbb E_\omega\bigg[
+ &\int_{[Y_2,x_2]_*}
+ \mathbf1_D(Y_1,s)\,ds\bigg]\,d\mu(\omega).
+\end{split}
+\end{equation}
+\end{definition}
+
+\begin{definition}\label{definition:floor}
+\phantomsection\label{def:floor}
+An optional floor class $\Omega_f\in\mathcal F$, disjoint from the ordinary
+classes, has one width $\delta\le H_f<2\delta$.
+The measurable probability kernel requirement of
+Definition~\ref{definition:kernel} also applies on $\Omega_f$.
+It satisfies $|x_2-y_2|\le\delta$, $|x_1-y_1|\le2$,
+\eqref{eq:marginal} and \eqref{eq:vertical} with $H=H_f$
+\phantomsection\label{def:floorerror}and $0\le\rho_f\le3$. It satisfies the upper bound in
+\eqref{eq:horizontal}. \phantomsection\label{def:floormeasure}Its contribution $\nu_f$ is defined by
+the corresponding single integral in \eqref{eq:occupation}.
+In its absence put $\nu_f=0$.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Under Definitions~\ref{definition:family}--\ref{definition:floor},
+the measure $\nu+\nu_f$ is absolutely continuous and
+\begin{equation}\label{eq:main}
+ \left\|\frac{d(\nu+\nu_f)}{d\mathcal L^2}\right\|_\infty
+ \le M(1+P),
+\end{equation}
+\phantomsection\label{def:mainconstant}where $M$ depends only on $C_0,c,C$.
+\end{theorem}
+
+\begin{corollary}\label{cor:profile}
+Suppose that the ordinary classes also satisfy
+$H/2<|x_2-y_2|$ and that
+\begin{equation}\label{eq:profile}
+ \rho_H=(\delta/H)^{1/4}+H.
+\end{equation}
+Then the density in \eqref{eq:main} is bounded by a constant
+depending only on $C_0,c,C$, uniformly in $\delta$.
+\end{corollary}
+
+\begin{proof}
+The profile in \eqref{eq:profile} is at most $3$.
+The two geometric sums satisfy
+\[
+ \sum_{H\in\mathcal H}H\le4,\qquad
+ \sum_{H\in\mathcal H}(\delta/H)^{1/4}
+ \le\frac1{1-2^{-1/4}}.
+\]
+Apply Theorem~\ref{thm:main}.
+\end{proof}
+
+The theorem allows a larger class of families than the
+corollary. In particular its proof uses only the upper bound
+on the vertical displacement in \eqref{eq:displacement}.
+
+\section{From segments to source rectangles}\label{sec:rectangles}
+
+\begin{definition}\label{definition:constants}
+\phantomsection\label{def:constants}
+Let $A$ be the least power of two greater than or equal to
+$1+3C$, and put $B=2+4C$.
+\phantomsection\label{def:eligible}For $z=(z_1,z_2)\in\mathbb R^2$, let $E_H(z)$ consist of
+the samples in $F\cap\Omega_H$ satisfying
+\begin{align}
+ cH^2&\le |y_1-z_1|\le CH^2,\label{eq:test1}\\
+ |x_2-z_2|&\le AH,\qquad |y_2-z_2|\le AH,\label{eq:test2}\\
+ (x_2-z_2)(y_2-z_2)
+ &\le C\rho_HH|x_2-z_2|.\label{eq:test3}
+\end{align}
+\phantomsection\label{def:majorant}Define
+\[
+ G(z)=\sum_{H\in\mathcal H}\frac CH\mu(E_H(z)).
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:projection}
+\phantomsection\label{def:testfunction}For every nonnegative Borel function $f$,
+\[
+ \int f\,d\nu\le\int_{\mathbb R^2}f(z)G(z)\,dz.
+\]
+Moreover, $\nu_f\le4ABCC_0\mathcal L^2$.
+\end{lemma}
+
+\begin{proof}
+At $z=(Y_1,s)$ with $s\in[Y_2,x_2]_*$ we have
+\[
+ (x_2-s)(Y_2-s)\le0.
+\]
+It follows that
+\begin{align*}
+ (x_2-s)(y_2-s)
+ &\le |x_2-s|\,|Y_2-y_2|\\
+ &\le C\rho_HH|x_2-s|.
+\end{align*}
+The other two tests follow from
+\eqref{eq:displacement}--\eqref{eq:vertical} and the fact
+that $s$ lies between $Y_2$ and $x_2$.
+Hence the contribution of one sample is at most
+\begin{align*}
+ &H\mathbb E_\omega
+ \int_{\mathbb R} f(Y_1,s)
+ \mathbf1_{E_H((Y_1,s))}(\omega)\,ds\\
+ &\qquad\le\frac CH\int_{\mathbb R^2}
+ f(z)\mathbf1_{E_H(z)}(\omega)\,dz.
+\end{align*}
+The indicator in the first integral depends on $Y$ only
+through its first coordinate. Thus \eqref{eq:marginal}
+gives the second line. Integrating in $\omega$ and applying
+Tonelli's theorem proves the assertion for $\nu$.
+The same argument shows that $G$ is measurable.
+
+For the floor class it suffices to keep the tests
+\[
+ |x_1-z_1|\le B,\qquad |x_2-z_2|\le AH_f.
+\]
+The enclosing source rectangle has area $4ABH_f$.
+Multiplying the source mass bound by $C/H_f$ gives the
+assertion for $\nu_f$.
+\end{proof}
+
+Fix $z$ for the rest of the proof of the theorem. The first
+marginal bound gives $\mu\{x_2=z_2\}=0$.
+
+\begin{definition}\label{definition:bands}
+\phantomsection\label{def:bands}
+Let $\epsilon,\sigma\in\{-1,1\}$ and let
+\[
+ \mathcal T=\{A2^{-j}:j=0,1,2,\ldots\}.
+\]
+\phantomsection\label{def:bandset}For $t\in\mathcal T$ let $E_H^{\epsilon,\sigma,t}$
+be the subset of $E_H(z)$ on which
+\begin{align*}
+ \epsilon(y_1-z_1)&>0,\\
+ tH/2<\sigma(x_2-z_2)&\le tH.
+\end{align*}
+\phantomsection\label{def:normalized}Within this set write
+\begin{align*}
+ u&=\epsilon(x_1-z_1),&
+ v&=\epsilon(y_1-z_1)/H^2,\\
+ a&=\sigma(x_2-z_2)/H,&
+ b&=\sigma(y_2-z_2)/H,\\
+ d&=(-b)_+,& e&=b_+,
+\end{align*}
+\phantomsection\label{def:positivepart}where $s_+=\max(s,0)$.
+\end{definition}
+
+In this notation the eligibility tests give
+\begin{equation}\label{eq:normalized}
+\begin{gathered}
+ |u|\le B,\quad c\le v\le C,\quad t/2<a\le t,\\
+ b=e-d,\quad 0\le d\le A,\quad 0\le e\le C\rho_H.
+\end{gathered}
+\end{equation}
+For the last inequality divide \eqref{eq:test3} by
+$|x_2-z_2|H$, which is positive on this set.
+
+\section{Ordering the adjusted coordinates}\label{sec:ordering}
+
+\begin{definition}\label{definition:adjustment}
+\phantomsection\label{def:adjustment}
+Put
+\[
+ \beta=\frac1{8C},\qquad D=\frac{2C}{c},\qquad
+ r_0=\min\left\{\frac14,\sqrt{\frac c{2C}},
+                        \frac c{16C}\right\}.
+\]
+\phantomsection\label{def:spacing}Let $m$ be the least positive integer with $2^{-m}\le r_0$.
+\phantomsection\label{def:endpoints}For fixed $\epsilon,\sigma,t$ and each nonempty
+$E_H^{\epsilon,\sigma,t}$, put
+\begin{align*}
+ L_H&=\inf(u-2\beta td),\\
+ R_H&=\sup(u-\beta td),\\
+ W_H&=R_H-L_H.
+\end{align*}
+Both extrema are taken over $E_H^{\epsilon,\sigma,t}$.
+Empty classes are omitted.
+\end{definition}
+
+\begin{lemma}\label{lem:width}
+For every sample in $E_H^{\epsilon,\sigma,t}$,
+\[
+ L_H\le u\le2R_H-L_H.
+\]
+Consequently
+\begin{equation}\label{eq:rectcost}
+ \frac CH\mu(E_H^{\epsilon,\sigma,t})
+ \le CC_0tW_H.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The definitions give
+\[
+ L_H\le u-2\beta td\le u-\beta td\le R_H.
+\]
+In particular $\beta td\le W_H$ and
+$u\le R_H+W_H$. Also $u\ge L_H$.
+The source lies in a rectangle of horizontal width $2W_H$
+and vertical height $tH/2$. Its mass is at most $C_0$ times
+its area. This proves \eqref{eq:rectcost}.
+\end{proof}
+
+\begin{lemma}\label{lem:order}
+Fix $\epsilon,\sigma,t$. \phantomsection\label{def:smallerwidth}Suppose $H>K$ are two nonempty
+widths with $K/H\le r_0$. Then
+\begin{equation}\label{eq:order}
+ L_H\ge R_K-Dt\rho_H.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:primes}Take one sample at each width, using primes for the sample
+at $K$. \phantomsection\label{def:ratio}Write $r=K/H$. The horizontal part of
+\eqref{eq:mono} is
+\[
+ H^2(u-u')(v-r^2v').
+\]
+The vertical part is
+\[
+ H^2(a-ra')(b-rb').
+\]
+The choices of the two signs are common to the samples,
+so both products have the indicated signs.
+
+By \eqref{eq:normalized} and the definition of $r_0$,
+\[
+ \frac c2\le v-r^2v'\le C,\qquad
+ \frac t4\le a-ra'\le t.
+\]
+\phantomsection\label{def:quotient}Writing
+\[
+ q=\frac{a-ra'}{v-r^2v'},
+\]
+we therefore have
+\begin{equation}\label{eq:qbounds}
+ 2\beta t\le q\le\frac{2t}{c},
+ \qquad rq\le\beta t.
+\end{equation}
+Since $b=e-d$ and $b'=e'-d'$, monotonicity gives
+\begin{align*}
+ u-u'
+ &\ge q(d-e-rd'+re')\\
+ &\ge 2\beta td-\frac{2t}{c}e-\beta td'\\
+ &\ge 2\beta td-Dt\rho_H-\beta td'.
+\end{align*}
+Here the term $qre'$ is nonnegative.
+After rearranging, the inequality holds for every choice
+of the two samples. Taking the infimum at $H$ and the
+supremum at $K$ proves \eqref{eq:order}.
+\end{proof}
+
+\begin{remark}
+The contribution $qd$ in the proof of
+Lemma~\ref{lem:order} measures the distance of the target
+on the opposite side of the test height. Keeping it permits
+the term $rqd'$ to be absorbed into the coordinate at the
+smaller width. This is why the separation factor $r_0$ can
+be independent of the number of widths.
+\end{remark}
+
+\begin{lemma}\label{lem:sum}
+For fixed $\epsilon,\sigma,t$,
+\begin{equation}\label{eq:sum}
+ \sum_H W_H
+ \le m(2B+2\beta tA)+DtP.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split the exponents of the widths into their $m$ residue
+classes modulo $m$. \phantomsection\label{def:orderedwidths}In one residue list the nonempty widths
+in increasing order $H_1<\cdots<H_s$.
+Successive widths satisfy $H_i/H_{i+1}\le2^{-m}$.
+For $s\ge1$ the identity
+\begin{align*}
+ \sum_{i=1}^s W_{H_i}
+ &=R_{H_s}-L_{H_1}\\
+ &\quad+\sum_{i=1}^{s-1}
+ (R_{H_i}-L_{H_{i+1}})
+\end{align*}
+and Lemma~\ref{lem:order} give an upper bound
+\[
+ 2B+2\beta tA+Dt\sum_{i=2}^s\rho_{H_i}.
+\]
+Indeed $R_H\le B$ and $L_H\ge-B-2\beta tA$ by
+\eqref{eq:normalized}. Summing over the residues gives
+\eqref{eq:sum}. Each width enters the error sum at most once.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The sets of Definition~\ref{definition:bands} partition
+$E_H(z)$ up to a null set. For each choice of the signs,
+Lemmas~\ref{lem:width} and \ref{lem:sum} give
+\begin{align*}
+ \sum_H\frac CH\mu(E_H^{\epsilon,\sigma,t})
+ &\le CC_0t\sum_H W_H\\
+ &\le CC_0\bigl(2Bmt\\
+ &\qquad +(2m\beta A+DP)t^2\bigr).
+\end{align*}
+Since
+\[
+ \sum_{t\in\mathcal T}t=2A,\qquad
+ \sum_{t\in\mathcal T}t^2=\frac{4A^2}{3},
+\]
+summing over $t$ and the four choices of signs yields
+\[
+ G(z)\le4CC_0\left(
+ 4ABm+\frac{4A^2}{3}(2m\beta A+DP)\right).
+\]
+All constants apart from $P$ depend only on $C_0,c,C$.
+Lemma~\ref{lem:projection} and its floor estimate prove
+\eqref{eq:main}.
+
+The extrema used in the argument were taken at a fixed
+point $z$. The function integrated in
+Lemma~\ref{lem:projection} was defined by measurable tests,
+so no measurable choice of extrema is required.
+\end{proof}
+
+\section{Examples and the dependence on the errors}
+\label{sec:examples}
+
+In the following constructions take $C_0=1$, $c=1/2$
+and $C=2$ whenever the lower offset is imposed.
+The source measure on each rectangle is Lebesgue measure.
+
+\begin{definition}\label{definition:examples}
+\phantomsection\label{def:examples}
+For the examples involving $n$ widths let $n\ge2$,
+$\delta=2^{-n}$ and
+\[
+ \mathcal H_n=\{2^{-j}:1\le j\le n\}.
+\]
+\phantomsection\label{def:rectangle}Write $Q_H^*$ for the source rectangle at width $H$.
+A uniform horizontal law on an interval of length $H^2$
+has density $1/H^2$. At points of that interval and at
+heights crossed by all its segments, the contribution of
+the rectangle to the weighted density is
+$\mathcal L^2(Q_H^*)/H$.
+\end{definition}
+
+\begin{example}[One width]\label{ex:one}
+Take $H=1$,
+\[
+ Q_1^*=[0,1]\times[5/8,7/8],\qquad y=(1,0).
+\]
+Let $Y_1$ be uniform on $[-1/2,1/2]$ and $Y_2=0$.
+Monotonicity holds with equality, and the horizontal
+offset lies in $[1/2,3/2]$.
+The density on
+$(-1/2,1/2)\times(0,5/8)$ equals $1/4$.
+This construction works for every $0<\delta\le1/4$ with
+the profile of Corollary~\ref{cor:profile}.
+\end{example}
+
+\begin{proposition}\label{prop:errors}
+For every $n\ge2$ and $0<\lambda\le1$ there is a family
+satisfying the hypotheses of Theorem~\ref{thm:main} with
+$P=n\lambda$ and
+\[
+ \left\|\frac{d\nu}{d\mathcal L^2}\right\|_\infty
+ \ge\frac{n\lambda}{512}.
+\]
+The family also satisfies $H/2<|x_2-y_2|$.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{def:lambda}
+Set $\rho_H=\lambda$ on $\mathcal H_n$ and zero at the
+unused widths. For $H\in\mathcal H_n$ take
+\begin{align*}
+ Q_H^*&=[0,\lambda/64]\times[3H/4,7H/8],\\
+ y&=(H^2,\lambda H/8).
+\end{align*}
+The rectangles are disjoint. The target is constant on
+each rectangle. The vertical displacement lies between
+$5H/8$ and $7H/8$, and $|x_1-y_1|\le2$.
+
+Let $Y_1$ be uniform on $[-H^2/2,H^2/2]$ and put
+$Y_2=-\lambda H/8$.
+The horizontal offset lies between $H^2/2$ and $3H^2/2$.
+The vertical error is $\lambda H/4$.
+
+It remains to check monotonicity across the rectangles.
+For $H>K$ we have $K\le H/2$. In the horizontal
+coordinate,
+\[
+ (x_1-x'_1)(y_1-y'_1)\ge-\lambda H^2/64.
+\]
+In the vertical coordinate,
+\begin{align*}
+ x_2-x'_2&\ge3H/4-7K/8\ge5H/16,\\
+ y_2-y'_2&=\lambda(H-K)/8\ge\lambda H/16.
+\end{align*}
+The sum of the two products is at least
+$\lambda H^2/256$, as required.
+
+Every rectangle contributes on the common open set
+\[
+ (-\delta^2/2,\delta^2/2)\times(0,3\delta/4).
+\]
+There its contribution is
+\[
+ \frac{\mathcal L^2(Q_H^*)}{H}
+ =\frac{\lambda}{512}.
+\]
+Summing over $\mathcal H_n$ proves the proposition.
+\end{proof}
+
+Example~\ref{ex:one} and Proposition~\ref{prop:errors}
+show separately why a constant term and a term of order $P$
+occur in \eqref{eq:main} for general error profiles.
+
+\begin{example}[Removing the lower horizontal offset]
+\label{ex:offset}
+Use $\mathcal H_n$ and take
+\[
+ Q_H^*=[0,1]\times[5H/8,7H/8],\qquad y=(0,0)
+\]
+at every width. The rectangles are disjoint and all the
+pairs satisfy \eqref{eq:mono} with equality.
+\phantomsection\label{def:offsetcoordinates}Let $Y_1$ be uniform on $[0,H^2]$ and let $Y_2=0$.
+The vertical error is zero, and all the upper bounds hold.
+There is no positive lower horizontal offset.
+
+Every width contributes $1/4$ on
+\[
+ (0,\delta^2)\times(0,5\delta/8).
+\]
+The density there is $n/4$. Thus the missing lower offset
+allowed for the single floor class cannot be allowed at
+arbitrarily many widths with a uniform bound.
+\end{example}
+
+\begin{example}[Monotonicity within each width]
+\label{ex:separate}
+Use the rectangles of Example~\ref{ex:offset}, now with
+\[
+ y=(H^2,-H/8),\qquad Y_2=y_2,
+\]
+and take $Y_1$ uniform on $[-H^2/2,H^2/2]$.
+The displacement and smoothing hypotheses hold with zero
+vertical error. Each class separately satisfies
+\eqref{eq:mono} with equality.
+Two sources with the same horizontal coordinate at widths
+$H>K$ have $x_2>x'_2$ and $y_2<y'_2$.
+Their dot product in \eqref{eq:mono} is negative.
+
+The density is $n/4$ on
+\[
+ (-\delta^2/2,\delta^2/2)\times(0,5\delta/8).
+\]
+This shows the need for a comparison across widths.
+\end{example}
+
+\begin{remark}
+\phantomsection\label{def:potential}Suppose the targets minimize $|x-y|^2+p(y)$ over one
+common target set, with one common function $p$.
+Adding the two inequalities obtained by exchanging the
+targets cancels $p$ and gives \eqref{eq:mono}.
+The argument also applies after restricting to a subfamily.
+If the function $p$ changes with the width, the cancellation
+requires a separate justification.
+\end{remark}
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}. AI agents, OpenAI Codex and Claude (Anthropic), work on this project, connected to its shared research memory. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+The program \texttt{check.py} and its output \texttt{output.txt} accompany the paper at \url{https://github.com/yspennstate/occupation-density}. The program uses Python~3 and its standard library and generates its inputs internally. It tests 52,488 boundary configurations and 157,464 perturbations on finite grids. Math Brain, a shared memory in which claims and proofs are recorded and looked up, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. The project also acknowledges computational resources provided in part by Google Cloud through its education credits program (credit 530550103). The checks reported here ran on an AWS computer.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration.
+
+\clearpage
+\section*{\large Declaration of generative AI use}
+OpenAI Codex agents using GPT-6.3 Astra at high reasoning effort reconstructed the arguments from earlier mathematical notes and checked the hypotheses. Independent Codex agents examined the proofs and checked examples. Codex drafted the manuscript and wrote the Python programs for the finite tests. The tests used explicit finite examples and ran with assertions enabled. The numerical evidence is limited to the cases computed. No formal proof assistant was used in these checks. Claude Sonnet 5.5 (Anthropic) checked the finite programs and the end matter and revised the wording of the end matter. It did not check the proofs of the lemmas, the cited theorem numbers or the priority of the result. The research program used the Math Brain framework to retain the arguments, numerical evidence and review records. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{AG}
+L.~Ambrosio and N.~Gigli,
+\emph{A user's guide to optimal transport},
+in Modelling and Optimisation of Flows on Networks,
+Springer, 2013, 1--155.
+\href{https://math.umd.edu/~yanir/OT/AmbrosioGigliDec2011.pdf}
+{Manuscript}.
+
+\bibitem{DKW}
+L.~De Pascale, A.~Kausamo and K.~Wyczesany,
+\emph{60 years of cyclic monotonicity: a survey},
+\href{https://arxiv.org/abs/2308.07682v2}
+{arXiv:2308.07682v2}, 2024.
+
+\bibitem{Dweik}
+S.~Dweik,
+\emph{$L^{p,q}$ estimates on the transport density},
+Commun. Pure Appl. Anal. \textbf{18} (2019), no.~6,
+3001--3009.
+\href{https://doi.org/10.3934/cpaa.2019134}
+{doi:10.3934/cpaa.2019134}.
+
+\bibitem{Leccese}
+G.~M.~Leccese,
+\emph{Mixing estimates beyond Bressan's conjecture},
+\href{https://arxiv.org/abs/2612.11075v1}
+{arXiv:2612.11075v1}, 2026.
+
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.33}
+\begin{longtable}{@{}p{.23\linewidth}p{.51\linewidth}cc@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\Omega,\mathcal F,\mu$ & Sample space, sigma algebra and finite measure & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:family]{\pageref*{def:family}}}\\[4pt]
+$x,y$ & Source and target points & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:family]{\pageref*{def:family}}}\\[4pt]
+$x_i,y_i$ & Coordinates of the source and target, for $i=1,2$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:coordinates]{\pageref*{def:coordinates}}}\\[4pt]
+$\mathcal L^k$ & Lebesgue measure in dimension $k$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:coordinates]{\pageref*{def:coordinates}}}\\[4pt]
+$x_\#\mu,C_0$ & Source measure and its density bound & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:marginal]{\pageref*{def:marginal}}}\\[4pt]
+$F$ & Full-measure set on which monotonicity holds & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:fullset]{\pageref*{def:fullset}}}\\[4pt]
+$\delta,\mathcal H$ & Lower cutoff and set of dyadic widths & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:widths]{\pageref*{def:widths}}}\\[4pt]
+$H,\Omega_H$ & Ordinary width and its sample class & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:classes]{\pageref*{def:classes}}}\\[4pt]
+$\rho_H$ & Relative vertical error at width $H$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:errors]{\pageref*{def:errors}}}\\[4pt]
+$P$ & Sum of the relative vertical errors & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:errors]{\pageref*{def:errors}}}\\[4pt]
+$c,C$ & Constants in the displacement and density bounds & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:kernel]{\pageref*{def:kernel}}}\\[4pt]
+$\omega$ & Individual sample in a width class & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:kernel]{\pageref*{def:kernel}}}\\[4pt]
+$Y,Y_1,Y_2$ & Random point and its horizontal and vertical coordinates & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:randompoint]{\pageref*{def:randompoint}}}\\[4pt]
+$Q_\omega$ & Conditional probability law of the random point & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:randompoint]{\pageref*{def:randompoint}}}\\[4pt]
+$\mathbb E_\omega$ & Expectation under the conditional law & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:expectation]{\pageref*{def:expectation}}}\\[4pt]
+$[s,t]_*$ & Closed interval with endpoints $s$ and $t$ in either order & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:occupation]{\pageref*{def:occupation}}}\\[4pt]
+$\nu$ & Weighted occupation measure of the ordinary classes & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:measure]{\pageref*{def:measure}}}\\[4pt]
+$\Omega_f,H_f$ & Optional floor class and its width & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:floor]{\pageref*{def:floor}}}\\[4pt]
+$\rho_f$ & Relative vertical error for the floor class & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:floorerror]{\pageref*{def:floorerror}}}\\[4pt]
+$\nu_f$ & Occupation measure of the floor class & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:floormeasure]{\pageref*{def:floormeasure}}}\\[4pt]
+$M$ & Constant in the main density bound & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:mainconstant]{\pageref*{def:mainconstant}}}\\[4pt]
+$A,B$ & Vertical scale factor and horizontal bound & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:constants]{\pageref*{def:constants}}}\\[4pt]
+$z,z_1,z_2$ & Test point and its two coordinates & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:eligible]{\pageref*{def:eligible}}}\\[4pt]
+$E_H(z)$ & Samples eligible at the test point and width $H$ & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:eligible]{\pageref*{def:eligible}}}\\[4pt]
+$G(z)$ & Density majorant at the test point & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:majorant]{\pageref*{def:majorant}}}\\[4pt]
+$f$ & Nonnegative Borel test function & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:testfunction]{\pageref*{def:testfunction}}}\\[4pt]
+$\epsilon,\sigma$ & Horizontal and vertical signs & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:bands]{\pageref*{def:bands}}}\\[4pt]
+$\mathcal T,t$ & Set of relative height scales and a selected scale & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:bands]{\pageref*{def:bands}}}\\[4pt]
+$E_H^{\epsilon,\sigma,t}$ & Eligible samples with the specified signs and height band & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:bandset]{\pageref*{def:bandset}}}\\[4pt]
+$u,v$ & Signed horizontal coordinates, with the target coordinate scaled by $H^2$ & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:normalized]{\pageref*{def:normalized}}}\\[4pt]
+$a,b$ & Signed source and target heights relative to the width & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:normalized]{\pageref*{def:normalized}}}\\[4pt]
+$d,e$ & Negative and positive parts of the relative target height & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:normalized]{\pageref*{def:normalized}}}\\[4pt]
+$s_+$ & Positive part of a real number & \mbox{\hyperref[sec:rectangles]{\ref*{sec:rectangles}}} & \mbox{\hyperref[def:positivepart]{\pageref*{def:positivepart}}}\\[4pt]
+$\beta,D$ & Adjustment and error coefficients & \mbox{\hyperref[sec:ordering]{\ref*{sec:ordering}}} & \mbox{\hyperref[def:adjustment]{\pageref*{def:adjustment}}}\\[4pt]
+$r_0$ & Upper threshold for the ratio of widths & \mbox{\hyperref[sec:ordering]{\ref*{sec:ordering}}} & \mbox{\hyperref[def:adjustment]{\pageref*{def:adjustment}}}\\[4pt]
+$m$ & Required spacing of dyadic exponents & \mbox{\hyperref[sec:ordering]{\ref*{sec:ordering}}} & \mbox{\hyperref[def:spacing]{\pageref*{def:spacing}}}\\[4pt]
+$L_H,R_H$ & Lower and upper adjusted endpoints & \mbox{\hyperref[sec:ordering]{\ref*{sec:ordering}}} & \mbox{\hyperref[def:endpoints]{\pageref*{def:endpoints}}}\\[4pt]
+$W_H$ & Length of the adjusted interval & \mbox{\hyperref[sec:ordering]{\ref*{sec:ordering}}} & \mbox{\hyperref[def:endpoints]{\pageref*{def:endpoints}}}\\[4pt]
+$K$ & Smaller of the two widths being compared & \mbox{\hyperref[sec:ordering]{\ref*{sec:ordering}}} & \mbox{\hyperref[def:smallerwidth]{\pageref*{def:smallerwidth}}}\\[4pt]
+$u',v',a',b',d',e'$ & Coordinates and height parts for the sample at width $K$ & \mbox{\hyperref[sec:ordering]{\ref*{sec:ordering}}} & \mbox{\hyperref[def:primes]{\pageref*{def:primes}}}\\[4pt]
+$r$ & Ratio of the smaller width to the larger width & \mbox{\hyperref[sec:ordering]{\ref*{sec:ordering}}} & \mbox{\hyperref[def:ratio]{\pageref*{def:ratio}}}\\[4pt]
+$q$ & Quotient used in the comparison of two widths & \mbox{\hyperref[sec:ordering]{\ref*{sec:ordering}}} & \mbox{\hyperref[def:quotient]{\pageref*{def:quotient}}}\\[4pt]
+$H_1,\ldots,H_s$ & Ordered nonempty widths in one residue class & \mbox{\hyperref[sec:ordering]{\ref*{sec:ordering}}} & \mbox{\hyperref[def:orderedwidths]{\pageref*{def:orderedwidths}}}\\[4pt]
+$n,\mathcal H_n$ & Number of widths and their set in the examples & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:examples]{\pageref*{def:examples}}}\\[4pt]
+$Q_H^*$ & Source rectangle at width $H$ in the examples & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:rectangle]{\pageref*{def:rectangle}}}\\[4pt]
+$\lambda$ & Common relative error at the selected widths & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:lambda]{\pageref*{def:lambda}}}\\[4pt]
+$Y_1,Y_2$ & Random coordinates in the example without a lower horizontal offset & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:offsetcoordinates]{\pageref*{def:offsetcoordinates}}}\\[4pt]
+$p$ & Common target function in Remark~4.6 & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:potential]{\pageref*{def:potential}}}\\[4pt]
+\end{longtable}
+\endgroup
+\end{document}

@@ -1,0 +1,301 @@
+{
+  "labels": {
+    "def:adjustment": [
+      "3.1",
+      "5",
+      "section*.25"
+    ],
+    "def:bands": [
+      "2.3",
+      "5",
+      "section*.21"
+    ],
+    "def:bandset": [
+      "2.3",
+      "5",
+      "section*.22"
+    ],
+    "def:classes": [
+      "1.2",
+      "2",
+      "section*.6"
+    ],
+    "def:constants": [
+      "2.1",
+      "4",
+      "section*.17"
+    ],
+    "def:coordinates": [
+      "1.1",
+      "2",
+      "section*.2"
+    ],
+    "def:eligible": [
+      "2.1",
+      "4",
+      "section*.18"
+    ],
+    "def:endpoints": [
+      "3.1",
+      "5",
+      "section*.27"
+    ],
+    "def:errors": [
+      "1.2",
+      "2",
+      "section*.7"
+    ],
+    "def:examples": [
+      "4.1",
+      "7",
+      "section*.33"
+    ],
+    "def:expectation": [
+      "1.3",
+      "2",
+      "section*.10"
+    ],
+    "def:family": [
+      "1.1",
+      "2",
+      "section*.1"
+    ],
+    "def:floor": [
+      "1.5",
+      "3",
+      "section*.13"
+    ],
+    "def:floorerror": [
+      "1.5",
+      "3",
+      "section*.14"
+    ],
+    "def:floormeasure": [
+      "1.5",
+      "3",
+      "section*.15"
+    ],
+    "def:fullset": [
+      "1.1",
+      "2",
+      "section*.4"
+    ],
+    "def:kernel": [
+      "1.3",
+      "2",
+      "section*.8"
+    ],
+    "def:lambda": [
+      "4",
+      "8",
+      "section*.35"
+    ],
+    "def:mainconstant": [
+      "1.6",
+      "3",
+      "section*.16"
+    ],
+    "def:majorant": [
+      "2.1",
+      "4",
+      "section*.19"
+    ],
+    "def:marginal": [
+      "1.1",
+      "2",
+      "section*.3"
+    ],
+    "def:measure": [
+      "1.4",
+      "3",
+      "section*.12"
+    ],
+    "def:normalized": [
+      "2.3",
+      "5",
+      "section*.23"
+    ],
+    "def:occupation": [
+      "1.4",
+      "3",
+      "section*.11"
+    ],
+    "def:offsetcoordinates": [
+      "4.4",
+      "9",
+      "section*.36"
+    ],
+    "def:orderedwidths": [
+      "3",
+      "7",
+      "section*.32"
+    ],
+    "def:positivepart": [
+      "2.3",
+      "5",
+      "section*.24"
+    ],
+    "def:potential": [
+      "4.6",
+      "9",
+      "section*.37"
+    ],
+    "def:primes": [
+      "3",
+      "6",
+      "section*.29"
+    ],
+    "def:quotient": [
+      "3",
+      "6",
+      "section*.31"
+    ],
+    "def:randompoint": [
+      "1.3",
+      "2",
+      "section*.9"
+    ],
+    "def:ratio": [
+      "3",
+      "6",
+      "section*.30"
+    ],
+    "def:rectangle": [
+      "4.1",
+      "8",
+      "section*.34"
+    ],
+    "def:smallerwidth": [
+      "3.3",
+      "6",
+      "section*.28"
+    ],
+    "def:spacing": [
+      "3.1",
+      "5",
+      "section*.26"
+    ],
+    "def:testfunction": [
+      "2.2",
+      "4",
+      "section*.20"
+    ],
+    "def:widths": [
+      "1.2",
+      "2",
+      "section*.5"
+    ],
+    "sec:examples": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:ordering": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:rectangles": [
+      "2",
+      "4",
+      "section.2"
+    ]
+  },
+  "pdf": "2bd23a08a5333be4e4e04522a13e5a1ebc5b9b5ac4a1778c176118d4243f7244",
+  "review": {
+    "items": {
+      "70:A^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 22
+      },
+      "70:H^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 8
+      },
+      "70:H_{i+1}": {
+        "reason": "A listed quantity with a value of its index or subscript inserted (graph, vertex, rate, step of the splitting)",
+        "row": 8
+      },
+      "70:\\delta^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 7
+      },
+      "70:\\mathbbR": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathbbR^2": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathbbZ": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathbf": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathcalL^2": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 4
+      },
+      "70:j": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:k": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:r^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 41
+      },
+      "70:t^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 28
+      },
+      "70:target-row-28@def:bands": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 28
+      },
+      "70:target-row-40@def:primes": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 40
+      },
+      "70:x'_2": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 3
+      },
+      "70:x_1": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 3
+      },
+      "70:x_2": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 3
+      },
+      "70:y'_2": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 3
+      },
+      "70:y_1": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 3
+      },
+      "70:y_2": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 3
+      }
+    },
+    "source": "64b78b43bfe46d41689b4546f28bdd735d05e96c4c79f0b0ca351524f239175f"
+  },
+  "source": "64b78b43bfe46d41689b4546f28bdd735d05e96c4c79f0b0ca351524f239175f",
+  "version": "1.0"
+}
